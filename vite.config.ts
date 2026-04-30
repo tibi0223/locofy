@@ -3,7 +3,9 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: './',
+  // GitHub Pages project path: https://<user>.github.io/ezvan/
+  // Local dev remains root path.
+  base: process.env.GITHUB_ACTIONS ? '/ezvan/' : '/',
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
