@@ -1,6 +1,4 @@
-# Publishes the Vite `dist/` output. In repo Settings → Pages, set Source to
-# "GitHub Actions" (not "Deploy from a branch"), or the live site will serve
-# the dev index.html and show a blank page.
+# Publishes Vite `dist/`; `vite.base` is `./` so it works under /ezvan/ from any host.
 
 name: Deploy to GitHub Pages
 

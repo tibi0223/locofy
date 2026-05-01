@@ -27,23 +27,26 @@ npm run dev
 
 ---
 
-## GitHub Pages (élő előnézet – `github.io/ezvan`)
+## GitHub Pages (`github.io/ezvan`)
 
-A weboldal csak a **Vite build (`dist/`)** kimenetéből fut. Ha a GitHub a repó gyökeréből szolgálja ki a fájlokat, az `index.html` még tartalmazza a fejlesztői sort (`/src/main.tsx`) – a böngésző **nem tudja futtatni**, és üres/fehér oldalt látsz.
+A böngészőnek a **Vite build (`dist/`)** kell kint lennie (hash-elt `./assets/…` fájlokkal), nem a fejlesztői `index.html` (`/src/main.tsx`).
 
-### Beállítás (kötelező lépés)
+### Miért lehet fehér oldal?
 
-1. Repo → **Settings** → **Pages**
-2. **Build and deployment** → **Source**: válaszd a **GitHub Actions** opciót (ne *Deploy from a branch* és ne a `main` gyökére).
-3. **Actions** fülön futtasd le a „Deploy to GitHub Pages” workflow-t (push után magától indul), várj a zöld pipára.
-4. Elérhetőség: **[https://tibi0223.github.io/ezvan/](https://tibi0223.github.io/ezvan/)**
+1. **Rossz forrás**: a repó gyökér `index.html`-je van kiszolgálva → script `/src/main.tsx` → nem fut. **Megoldás**: Settings → Pages → Source: **GitHub Actions**, vagy branch deploy esetén csak a **`dist/` tartalmát** (nem a teljes repót) töltsd ki.
+2. **Rossz `base`**: ha a build `/assets/…`-et generál (gyökér URL), `…/ezvan/` alatt az assetek **404**-et adnak (fehér lap). A projekt **`base: './'`** (relatív `./assets/…`), így lokális build és CI egyaránt jó a `/ezvan/` útvonalon.
 
-### Fehér oldal ellenőrzés
+### GitHub Actions beállítás
 
-Nyisd meg a forrást (jobb klikk → „Oldal forrása”):
+1. Repo → **Settings** → **Pages** → Source: **GitHub Actions**
+2. Push után az „Deploy to GitHub Pages” workflow legyen zöld
 
-- Ha látod: `<script … src="/src/main.tsx">` → **nem a CI build került ki**, válts GitHub Actions forrásra (lásd fent).
-- Ha látod: `<script … src="/ezvan/assets/index-….js">` → helyes build; ha még így sincs tartalom, nyisd a böngésző **Console** lapját és jelezd a hibát.
+Élő URL (ha be van kapcsolva a Pages): [https://tibi0223.github.io/ezvan/](https://tibi0223.github.io/ezvan/)
+
+### Forrásnézet ellenőrzés
+
+- Rossz: `<script … src="/src/main.tsx">`
+- Jó: `<script … src="./assets/index-….js">`
 
 ---
 
