@@ -27,6 +27,26 @@ npm run dev
 
 ---
 
+## GitHub Pages (élő előnézet – `github.io/ezvan`)
+
+A weboldal csak a **Vite build (`dist/`)** kimenetéből fut. Ha a GitHub a repó gyökeréből szolgálja ki a fájlokat, az `index.html` még tartalmazza a fejlesztői sort (`/src/main.tsx`) – a böngésző **nem tudja futtatni**, és üres/fehér oldalt látsz.
+
+### Beállítás (kötelező lépés)
+
+1. Repo → **Settings** → **Pages**
+2. **Build and deployment** → **Source**: válaszd a **GitHub Actions** opciót (ne *Deploy from a branch* és ne a `main` gyökére).
+3. **Actions** fülön futtasd le a „Deploy to GitHub Pages” workflow-t (push után magától indul), várj a zöld pipára.
+4. Elérhetőség: **[https://tibi0223.github.io/ezvan/](https://tibi0223.github.io/ezvan/)**
+
+### Fehér oldal ellenőrzés
+
+Nyisd meg a forrást (jobb klikk → „Oldal forrása”):
+
+- Ha látod: `<script … src="/src/main.tsx">` → **nem a CI build került ki**, válts GitHub Actions forrásra (lásd fent).
+- Ha látod: `<script … src="/ezvan/assets/index-….js">` → helyes build; ha még így sincs tartalom, nyisd a böngésző **Console** lapját és jelezd a hibát.
+
+---
+
 ## Éles build (Rackhost feltöltés)
 
 ```bash
