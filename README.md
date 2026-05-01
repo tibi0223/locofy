@@ -29,24 +29,22 @@ npm run dev
 
 ## GitHub Pages (`github.io/ezvan`)
 
-A böngészőnek a **Vite build (`dist/`)** kell kint lennie (hash-elt `./assets/…` fájlokkal), nem a fejlesztői `index.html` (`/src/main.tsx`).
+**Teljes lépéslista és hibaelhárítás:** [DEPLOYMENT.md](DEPLOYMENT.md)
+
+### Gyors ellenőrzőlista
+
+1. **Settings → Pages → Source** = **GitHub Actions** (ne *Deploy from a branch* + `/ (root)` — különben a gyökér [`index.html`](index.html) él, benne `/src/main.tsx` → fehér lap).
+2. **Actions** → „Deploy to GitHub Pages” legutóbbi futás = **success** (workflow: [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml)).
+3. **Oldal forrása**: jó a `<script … src="./assets/index-….js">` ; rossz a `/src/main.tsx`.
+
+A böngészőnek a **Vite build (`dist/`)** kell kint lennie (hash-elt `./assets/…` fájlokkal).
 
 ### Miért lehet fehér oldal?
 
-1. **Rossz forrás**: a repó gyökér `index.html`-je van kiszolgálva → script `/src/main.tsx` → nem fut. **Megoldás**: Settings → Pages → Source: **GitHub Actions**, vagy branch deploy esetén csak a **`dist/` tartalmát** (nem a teljes repót) töltsd ki.
+1. **Rossz forrás**: Pages a repó **gyökerét** szolgálja ki → `/src/main.tsx` 404. **Megoldás**: [DEPLOYMENT.md](DEPLOYMENT.md) — Source: **GitHub Actions**, vagy kézi **gh-pages** fallback workflow.
 2. **Rossz `base`**: ha a build `/assets/…`-et generál (gyökér URL), `…/ezvan/` alatt az assetek **404**-et adnak (fehér lap). A projekt **`base: './'`** (relatív `./assets/…`), így lokális build és CI egyaránt jó a `/ezvan/` útvonalon.
 
-### GitHub Actions beállítás
-
-1. Repo → **Settings** → **Pages** → Source: **GitHub Actions**
-2. Push után az „Deploy to GitHub Pages” workflow legyen zöld
-
-Élő URL (ha be van kapcsolva a Pages): [https://tibi0223.github.io/ezvan/](https://tibi0223.github.io/ezvan/)
-
-### Forrásnézet ellenőrzés
-
-- Rossz: `<script … src="/src/main.tsx">`
-- Jó: `<script … src="./assets/index-….js">`
+Élő URL: [https://tibi0223.github.io/ezvan/](https://tibi0223.github.io/ezvan/)
 
 ---
 
